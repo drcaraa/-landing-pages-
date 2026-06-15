@@ -562,7 +562,7 @@
       line-height: 1.55;
     }
 
-    /* RPR in results */
+    /* Receive • Perceive • Respond in results */
     .rpr-result-step {
       border-top: 1.5px solid rgba(160,144,128,0.2);
       padding: 24px 0;
@@ -1480,7 +1480,7 @@
           </div>
           <div class="rationale-item">
             <span class="rationale-mark">&#10003;</span>
-            <p><strong>Maps your RPR pattern.</strong> The Receive, Perceive, Respond loop that shapes every decision before you have consciously made it.</p>
+            <p><strong>Maps your Receive • Perceive • Respond pattern.</strong> The Receive, Perceive, Respond loop that shapes every decision before you have consciously made it.</p>
           </div>
           <div class="rationale-item">
             <span class="rationale-mark">&#10003;</span>
@@ -1529,7 +1529,7 @@
   <div id="gate" class="gate-screen container">
     <p class="overline" id="gateOverline">One Step Away</p>
     <h2 id="gateHeading">Your full profile is ready.</h2>
-    <p class="gate-sub" id="gateSub">Enter your details below to unlock your complete profile, including your RPR pattern, what this part is protecting, and your personalized path to Self-led leadership.</p>
+    <p class="gate-sub" id="gateSub">Enter your details below to unlock your complete profile, including your Receive • Perceive • Respond pattern, what this part is protecting, and your personalized path to Self-led leadership.</p>
 
     <div class="gate-form">
       <input type="text" id="gateName" class="gate-input" placeholder="First name">
@@ -1870,7 +1870,7 @@ function getDominantProfile(scores) {
 
 // ===== TEASER (BRIEF OVERVIEW) =====
 // Reveals the dominant profile name + tagline + a short pattern hook.
-// The deep content (RPR, what it's protecting, anchor, growth edge, CTA) stays gated until email submission.
+// The deep content (Receive • Perceive • Respond, what it's protecting, anchor, growth edge, CTA) stays gated until email submission.
 function showTeaser() {
   const scores = calculateScores();
   const dominant = getDominantProfile(scores);
@@ -1910,7 +1910,7 @@ function showTeaser() {
 
     <p class="teaser-hook"><strong>Here is the start of what your assessment surfaced:</strong> ${patternTeaser}</p>
 
-    <p class="teaser-hook">That is one sentence of the pattern. The full reveal goes deeper — the psychological driver underneath it, what this part of you is protecting, your RPR pattern (Receive · Perceive · Respond), the Connected Leadership anchor your profile is built around, and the specific growth edge that moves you from protective leadership to Self-led leadership.</p>
+    <p class="teaser-hook">That is one sentence of the pattern. The full reveal goes deeper — the psychological driver underneath it, what this part of you is protecting, your Receive • Perceive • Respond pattern, the Connected Leadership anchor your profile is built around, and the specific growth edge that moves you from protective leadership to Self-led leadership.</p>
 
     <p class="teaser-hook" style="margin-bottom: 48px;"><strong>Enter your name and email on the next step to unlock your full ${profile.name} profile and your personalized next step.</strong></p>
 
@@ -1930,7 +1930,7 @@ function showGate() {
 
   // Gate copy — references the named profile from the brief overview
   document.getElementById('gateHeading').innerHTML = `Unlock your full ${profile.name} profile.`;
-  document.getElementById('gateSub').textContent = `Enter your name and email to reveal your RPR pattern, what this part of you is protecting, your Connected Leadership anchor, your growth edge, and the path to Self-led leadership built for the ${profile.name}.`;
+  document.getElementById('gateSub').textContent = `Enter your name and email to reveal your Receive • Perceive • Respond pattern, what this part of you is protecting, your Connected Leadership anchor, your growth edge, and the path to Self-led leadership built for the ${profile.name}.`;
 
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
@@ -2026,9 +2026,9 @@ function showResult() {
       <p>${profile.anchor}</p>
     </div>
 
-    <!-- RPR Breakdown -->
+    <!-- Receive • Perceive • Respond Breakdown -->
     <div class="result-section">
-      <p class="result-section-label" style="color: ${profile.color}">Your RPR Pattern &middot; Receive &middot; Perceive &middot; Respond</p>
+      <p class="result-section-label" style="color: ${profile.color}">Your Receive • Perceive • Respond Pattern</p>
       <div style="margin-top: 20px;">
         <div class="rpr-result-step" style="border-top-color: ${profile.color}">
           <p class="rpr-result-label" style="color: ${profile.color}">1 &middot; Receive</p>
