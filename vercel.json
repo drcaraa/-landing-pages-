@@ -1,24 +1,9 @@
 {
-  "rewrites": [
+  "redirects": [
     {
-      "source": "/",
-      "destination": "/leadership-origin-quiz.html"
-    },
-    {
-      "source": "/interest",
-      "destination": "/groundid-interest.html"
-    },
-    {
-      "source": "/beta",
-      "destination": "/groundid-interest.html"
-    },
-    {
-      "source": "/coffee",
-      "destination": "/coffee-landing.html"
-    },
-    {
-      "source": "/groundid-coffee",
-      "destination": "/coffee-landing.html"
+      "source": "/(.*)",
+      "destination": "https://drcara-rpr.com/leadershipprofile",
+      "permanent": true
     }
   ]
 }
