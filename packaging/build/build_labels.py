@@ -39,23 +39,28 @@ FRAME_OUT = MARGIN + 7.0      # outer keyline inset
 FRAME_IN = MARGIN + 10.5      # inner keyline inset
 
 # ------------------------------------------------------------------ colours --
-GOLD = '#C9A850'
+# Two spot inks drive the system:
+#   PANTONE Orange 021 C  - coated, gloss stock       sRGB #FE5000
+#   PANTONE 871 C         - metallic gold             sRGB #84754E
+# Both are held flat (no gradients, no tints) so each can separate to its own
+# plate. Everything printing in metallic gold uses GOLD_871C and nothing else,
+# so the 871 C plate can be pulled straight out of the artwork.
+ORANGE_021C = '#FE5000'
+GOLD_871C = '#84754E'
+
 PINK = '#ED1E79'
-ORANGE = '#F26B1F'
 CREAM = '#F7F1E6'
 
 DRIP = dict(
     key='drip',
-    bg_id='bgDrip',
-    bg=f'<radialGradient id="bgDrip" cx="50%" cy="40%" r="78%">'
-       f'<stop offset="0" stop-color="#FA6A22"/><stop offset="1" stop-color="#EC4907"/></radialGradient>',
+    bg_fill=ORANGE_021C,
     ink='#1F0A02',
     frame='#FFF3E2', frame_op=0.55, frame_w_out=0.8, frame_w_in=0.7,
     ghost='#C93C05', ghost_op=0.45,
-    rec='#1F0A02', per='#FFF6EA', res='url(#goldGrad)',
+    rec='#1F0A02', per='#FFF6EA', res=GOLD_871C,
     grind='#1F0A02', whole='#2A1206', tagline='#2A1206',
     promise_col='#1F0A02', closing_col='#2A1206',
-    headline='#EADD9F', body='#1F0A02',
+    headline=GOLD_871C, body='#1F0A02',
     label_1='#2A1206', label_2='#2A1206', label_3='#2A1206', label_4='#2A1206',
     value='#1F0A02', rule='#1F0A02', rule_op=0.28, hair='#2A1206', hair_op=0.30,
     url='#1F0A02', eyebrow='#1F0A02', byline='#2A1206', kicker='#2A1206',
@@ -71,19 +76,17 @@ DRIP = dict(
 
 ESPRESSO = dict(
     key='espresso',
-    bg_id='bgEsp',
-    bg='<radialGradient id="bgEsp" cx="50%" cy="42%" r="80%">'
-       '<stop offset="0" stop-color="#14100B"/><stop offset="1" stop-color="#050403"/></radialGradient>',
+    bg_fill='#0B0806',
     ink='#FFFFFF',
-    frame=GOLD, frame_op=1.0, frame_w_out=1.7, frame_w_in=0.6,
+    frame=GOLD_871C, frame_op=1.0, frame_w_out=1.7, frame_w_in=0.6,
     ghost='#4A2A12', ghost_op=0.55,
-    rec=PINK, per='url(#goldGrad)', res='#F2711C',
-    grind='#FFFFFF', whole=GOLD, tagline=GOLD,
+    rec=PINK, per=GOLD_871C, res=ORANGE_021C,
+    grind='#FFFFFF', whole=GOLD_871C, tagline=GOLD_871C,
     promise_col='#FFFFFF', closing_col='#8A8A8A',
-    headline=GOLD, body='#F5F0EB',
-    label_1=PINK, label_2=GOLD, label_3=ORANGE, label_4=GOLD,
-    value='#FFFFFF', rule=GOLD, rule_op=0.55, hair=GOLD, hair_op=0.45,
-    url=ORANGE, eyebrow=GOLD, byline=GOLD, kicker=GOLD,
+    headline=GOLD_871C, body='#F5F0EB',
+    label_1=PINK, label_2=GOLD_871C, label_3=ORANGE_021C, label_4=GOLD_871C,
+    value='#FFFFFF', rule=GOLD_871C, rule_op=0.55, hair=GOLD_871C, hair_op=0.45,
+    url=ORANGE_021C, eyebrow=GOLD_871C, byline=GOLD_871C, kicker=GOLD_871C,
     scan='#F5F0EB',
     grind_word='ESPRESSO',
     tagline_txt='Bold & full-bodied · roasted for espresso',
@@ -142,7 +145,7 @@ def rule(x1, y, x2, color, w=0.8, opacity=1.0):
             f'stroke="{color}" stroke-width="{w}" opacity="{opacity}"/>')
 
 
-def wordmark(cx, top, width, fill='url(#goldGrad)'):
+def wordmark(cx, top, width, fill=GOLD_871C):
     s = width / WORDMARK_BOX[0]
     x = cx - width / 2
     return (f'<g transform="translate({x:.2f} {top:.2f}) scale({s:.5f})">'
@@ -234,16 +237,12 @@ def frame(v):
 
 
 def shell(v, body, title):
-    defs = (f'<defs>{v["bg"]}'
-            '<linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="0.35">'
-            '<stop offset="0" stop-color="#EFD289"/><stop offset="0.45" stop-color="#D8B45E"/>'
-            '<stop offset="1" stop-color="#BE8F35"/></linearGradient>'
-            f'<clipPath id="bleedClip"><rect x="{BLEED_X0}" y="{BLEED_X0}" '
+    defs = (f'<defs><clipPath id="bleedClip"><rect x="{BLEED_X0}" y="{BLEED_X0}" '
             f'width="{BLEED_W}" height="{BLEED_W}"/></clipPath></defs>')
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{CANVAS}pt" height="{CANVAS}pt" '
             f'viewBox="0 0 {CANVAS} {CANVAS}">\n<title>{title}</title>\n{defs}\n'
             f'<g clip-path="url(#bleedClip)">\n'
-            f'<rect x="{BLEED_X0}" y="{BLEED_X0}" width="{BLEED_W}" height="{BLEED_W}" fill="url(#{v["bg_id"]})"/>\n'
+            f'<rect x="{BLEED_X0}" y="{BLEED_X0}" width="{BLEED_W}" height="{BLEED_W}" fill="{v["bg_fill"]}"/>\n'
             + '\n'.join(body) + '\n</g>\n' + '\n'.join(crop_marks()) + '\n</svg>\n')
 
 
@@ -305,7 +304,7 @@ def build_front(v):
 
     wm, wh = wordmark(CX, 265.0, 84.0)
     e.append(wm)
-    e.append(txt('sans', '™', 4.6, CX + 44.0, 270.0, '#D8B45E')[0])
+    e.append(txt('sans', '™', 4.6, CX + 44.0, 270.0, GOLD_871C)[0])
     return e
 
 
@@ -314,7 +313,7 @@ def build_back(v):
     e = frame(v)
     wm, wh = wordmark(CX, 36.0, 66.0)
     e.append(wm)
-    e.append(txt('sans', '™', 4.2, CX + 35.0, 40.0, '#D8B45E')[0])
+    e.append(txt('sans', '™', 4.2, CX + 35.0, 40.0, GOLD_871C)[0])
 
     bsize = fit('italic', BYLINE, 0.435 * CANVAS)
     e.append(txt('italic', BYLINE, bsize, CX, 58.5, v['byline'], 'middle')[0])
@@ -363,6 +362,32 @@ def build_back(v):
     return e
 
 
+SHEEN_DEF = ('<linearGradient id="metallic" x1="0" y1="0" x2="1" y2="0.28">'
+             '<stop offset="0" stop-color="#6B5E3E"/>'
+             '<stop offset="0.14" stop-color="#A2905E"/>'
+             '<stop offset="0.30" stop-color="#D6C79A"/>'
+             '<stop offset="0.46" stop-color="#8B7C53"/>'
+             '<stop offset="0.62" stop-color="#C7B78A"/>'
+             '<stop offset="0.80" stop-color="#7A6C47"/>'
+             '<stop offset="1" stop-color="#B09E6D"/>'
+             '</linearGradient>')
+
+
+def presentation(svg):
+    """Screen-only proof: swaps flat 871 C for a simulated metallic sheen so the
+    client can see the intent. Production files stay flat — never send this to press."""
+    return svg.replace('<defs>', '<defs>' + SHEEN_DEF).replace(f'"{GOLD_871C}"', '"url(#metallic)"')
+
+
+def plate_871c(v, body, title):
+    """Just the elements printing in metallic gold, on the same artboard, so the
+    871 C plate can be handed to the press on its own."""
+    gold = [el for el in body if GOLD_871C in el]
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{CANVAS}pt" height="{CANVAS}pt" '
+            f'viewBox="0 0 {CANVAS} {CANVAS}">\n<title>{title} - PANTONE 871 C plate</title>\n'
+            + '\n'.join(gold) + '\n</svg>\n'), len(gold)
+
+
 def main():
     jobs = [(DRIP, 'front'), (DRIP, 'back'), (ESPRESSO, 'front'), (ESPRESSO, 'back')]
     for v, side in jobs:
@@ -378,8 +403,36 @@ def main():
         shutil.copyfile(pdf_path, os.path.join(ROOT, 'ai', name + '.ai'))
         cairosvg.svg2png(bytestring=svg.encode(), write_to=os.path.join(ROOT, 'png', name + '.png'),
                          output_width=1350, output_height=1350, background_color='white')
-        print(f'{name}: svg {os.path.getsize(svg_path)//1024}K  pdf {os.path.getsize(pdf_path)//1024}K')
+        pres = presentation(svg)
+        cairosvg.svg2png(bytestring=pres.encode(),
+                         write_to=os.path.join(ROOT, 'proofs', 'presentation-' + name + '.png'),
+                         output_width=1350, output_height=1350, background_color='white')
+        cairosvg.svg2pdf(bytestring=pres.encode(),
+                         write_to=os.path.join(ROOT, 'proofs', 'presentation-' + name + '.pdf'))
+
+        plate, n_gold = plate_871c(v, body, title)
+        plate_path = os.path.join(ROOT, 'spot-plates', name + '-871c.svg')
+        with open(plate_path, 'w') as fh:
+            fh.write(plate)
+        cairosvg.svg2pdf(bytestring=plate.encode(),
+                         write_to=os.path.join(ROOT, 'spot-plates', name + '-871c.pdf'))
+        print(f'{name}: svg {os.path.getsize(svg_path)//1024}K  pdf {os.path.getsize(pdf_path)//1024}K'
+              f'  871C-plate objects {n_gold}')
+
+
+def combine_proofs():
+    from pypdf import PdfWriter
+    names = ['rpr-drip-front', 'rpr-drip-back', 'rpr-espresso-front', 'rpr-espresso-back']
+    for label, src in (('RPR-labels-proof-4up.pdf', 'pdf/{}.pdf'),
+                       ('RPR-labels-presentation-4up.pdf', 'proofs/presentation-{}.pdf')):
+        w = PdfWriter()
+        for n in names:
+            w.append(os.path.join(ROOT, src.format(n)))
+        with open(os.path.join(ROOT, 'proofs', label), 'wb') as fh:
+            w.write(fh)
+        print(f'proofs/{label}')
 
 
 if __name__ == '__main__':
     main()
+    combine_proofs()

@@ -12,8 +12,10 @@ no traced bitmaps, no embedded raster images, no font dependencies.
 | `pdf/rpr-*.pdf` | Identical artwork as plain PDF, for printers who ask for PDF. |
 | `svg/rpr-*.svg` | Same artwork as SVG, for web/preview or non-Adobe editors (Affinity, Inkscape, Figma). |
 | `png/rpr-*.png` | 300 ppi flattened proofs — for review only, not for print. |
-| `proofs/RPR-labels-proof-4up.pdf` | All four labels in one 4-page PDF for sign-off. |
-| `assets/dr-cara-wordmark.{ai,pdf,svg}` | The DR·CARA wordmark on its own, vectorized from `dr-cara-logo.png`. |
+| `proofs/RPR-labels-proof-4up.pdf` | All four labels in one 4-page PDF for sign-off — flat spot colours, matches what prints. |
+| `proofs/RPR-labels-presentation-4up.pdf`, `proofs/presentation-*.png` | **Screen only.** Same artwork with a simulated metallic sheen on the 871 C elements, so you can see the intent. Never send these to press. |
+| `spot-plates/rpr-*-871c.{svg,pdf}` | The PANTONE 871 C plate on its own — only the metallic elements, same artboard and position. |
+| `assets/dr-cara-wordmark.{ai,pdf,svg}` | The DR·CARA wordmark on its own, vectorized from `dr-cara-logo.png`, in PANTONE 871 C. `dr-cara-wordmark-black.svg` is the one-colour black version. |
 
 The four labels:
 
@@ -35,21 +37,54 @@ The four labels:
 
 ## Color
 
-| Role | Hex | CMYK starting point |
-| --- | --- | --- |
-| RPR Orange field (radial: center → edge) | `#FA6A22` → `#EC4907` | 0 / 72 / 92 / 0 → 0 / 82 / 96 / 0 |
-| Espresso black field (radial) | `#14100B` → `#050403` | 60 / 50 / 50 / 100 |
-| Gold (rules, type) | `#C9A850` | 20 / 31 / 79 / 3 |
-| Gold gradient (wordmark, "Perceive.") | `#EFD289` → `#D8B45E` → `#BE8F35` | — |
-| Pink | `#ED1E79` | 0 / 95 / 26 / 0 |
-| Orange accent | `#F26B1F` | 0 / 72 / 92 / 0 |
-| Cream (panels, "Perceive." on drip) | `#F7F1E6` / `#FFF6EA` | 2 / 3 / 8 / 0 |
-| Ink (dark type on orange) | `#1F0A02` | 60 / 70 / 80 / 85 |
-| Pale khaki (headline on orange) | `#EADD9F` | 10 / 8 / 45 / 0 |
+Two spot inks drive the system:
 
-CMYK values are starting points, not press-ready separations — convert against
-your printer's profile (US Web Coated SWOP or whatever the press runs) and pull a
-proof before the run. The espresso field should be a **rich black**, not 100 K.
+| Ink | Where it prints | sRGB used in the files |
+| --- | --- | --- |
+| **PANTONE Orange 021 C** (coated, gloss stock) | Drip label field; "Respond." and NET WT. / URL accents on the Espresso label | `#FE5000` |
+| **PANTONE 871 C** (metallic gold) | Every gold element — see the plate list below | `#84754E` |
+
+Both are held **flat**: no gradients, no tints, no shading in either colour, so each
+separates cleanly to its own plate. The PDFs confirm it — zero shading objects.
+
+### What prints in metallic 871 C
+
+- The DR·CARA wordmark and its ™ — **all four labels**
+- Drip front: **"Respond."**
+- Espresso front: **"Perceive."**, plus the frame keylines, "WHOLE BEAN", the italic
+  tagline and the eyebrow rule
+- Both backs: **"Before the room. Before the reply. / Before the reaction."**
+- Espresso back: the byline, hairlines, ROAST / BEST BY labels and "MEET YOUR VIRTUAL MIND"
+
+Every one of those sits on the 871 C plate, so the metallic elements beyond the ones
+you named cost nothing extra — they were already gold, and running them in a second
+gold would read as a mistake. `spot-plates/` has that plate isolated per label.
+
+### Supporting colours (not spot)
+
+| Role | Hex | Naive CMYK |
+| --- | --- | --- |
+| Espresso field (rich black) | `#0B0806` | 60 / 50 / 50 / 100 |
+| Pink | `#ED1E79` | 0 / 87 / 49 / 7 |
+| Cream (QR + barcode panels, "Perceive." on Drip) | `#F7F1E6` / `#FFF6EA` | 2 / 3 / 8 / 0 |
+| Ink (dark type on orange) | `#1F0A02` | 60 / 70 / 80 / 85 |
+| Ghost R·P·R on Drip | `#C93C05` at 45 % | — |
+
+CMYK figures here are naive conversions of the RGB, useful only as a starting point —
+take the real values from your printer's profile. Pull the Orange 021 C and 871 C
+values from a current Pantone Color Bridge guide rather than from any conversion here,
+and proof on the actual gloss stock before the run.
+
+### Two things to decide with the printer
+
+1. **Metallic on screen looks flat.** 871 C renders as a dull olive-gold in any flat
+   proof (`png/`, `pdf/`, `ai/`) — that is the ink's colour without its reflectivity.
+   The sheen only appears on press. Use `proofs/presentation-*` to see the intended
+   effect, and judge the real thing from a drawdown on your stock.
+2. **The Drip ghost R·P·R is darker than the field.** A spot ink can be tinted lighter
+   but not darker, so that watermark cannot be produced from Orange 021 C alone. Either
+   run it in CMYK alongside the spots, or flip it to a lighter tint of 021 C (say 70 %)
+   and let it read as a highlight instead of a shadow. Tell me which and I will rebuild.
 
 ## Type
 
