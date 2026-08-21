@@ -362,21 +362,23 @@ def build_back(v):
     return e
 
 
-SHEEN_DEF = ('<linearGradient id="metallic" x1="0" y1="0" x2="1" y2="0.28">'
-             '<stop offset="0" stop-color="#6B5E3E"/>'
-             '<stop offset="0.14" stop-color="#A2905E"/>'
-             '<stop offset="0.30" stop-color="#D6C79A"/>'
-             '<stop offset="0.46" stop-color="#8B7C53"/>'
-             '<stop offset="0.62" stop-color="#C7B78A"/>'
-             '<stop offset="0.80" stop-color="#7A6C47"/>'
-             '<stop offset="1" stop-color="#B09E6D"/>'
+SHEEN_DEF = ('<linearGradient id="metallic871" x1="0" y1="0" x2="1" y2="0.30">'
+             '<stop offset="0" stop-color="#8B7B52"/>'
+             '<stop offset="0.20" stop-color="#C3B27E"/>'
+             '<stop offset="0.38" stop-color="#E6D8AB"/>'
+             '<stop offset="0.55" stop-color="#A08E5E"/>'
+             '<stop offset="0.72" stop-color="#D3C393"/>'
+             '<stop offset="0.90" stop-color="#8E7E55"/>'
+             '<stop offset="1" stop-color="#BFAE7C"/>'
              '</linearGradient>')
 
 
-def presentation(svg):
-    """Screen-only proof: swaps flat 871 C for a simulated metallic sheen so the
-    client can see the intent. Production files stay flat — never send this to press."""
-    return svg.replace('<defs>', '<defs>' + SHEEN_DEF).replace(f'"{GOLD_871C}"', '"url(#metallic)"')
+def metallic(svg):
+    """Render the 871 C elements with a metallic sheen. The gold is one ink either
+    way — this is how the foil reads on press, and it is what the composite files
+    show. spot-plates/ keeps the same elements flat for the 871 C plate itself."""
+    return (svg.replace('<defs>', '<defs>' + SHEEN_DEF)
+               .replace(f'"{GOLD_871C}"', '"url(#metallic871)"'))
 
 
 def plate_871c(v, body, title):
@@ -394,7 +396,7 @@ def main():
         name = f"rpr-{v['key']}-{side}"
         title = f"Dr. Cara's Leadership Coffee - R.P.R. {v['key'].title()} - {side} label"
         body = build_front(v) if side == 'front' else build_back(v)
-        svg = shell(v, body, title)
+        svg = metallic(shell(v, body, title))
         svg_path = os.path.join(ROOT, 'svg', name + '.svg')
         with open(svg_path, 'w') as fh:
             fh.write(svg)
@@ -403,13 +405,6 @@ def main():
         shutil.copyfile(pdf_path, os.path.join(ROOT, 'ai', name + '.ai'))
         cairosvg.svg2png(bytestring=svg.encode(), write_to=os.path.join(ROOT, 'png', name + '.png'),
                          output_width=1350, output_height=1350, background_color='white')
-        pres = presentation(svg)
-        cairosvg.svg2png(bytestring=pres.encode(),
-                         write_to=os.path.join(ROOT, 'proofs', 'presentation-' + name + '.png'),
-                         output_width=1350, output_height=1350, background_color='white')
-        cairosvg.svg2pdf(bytestring=pres.encode(),
-                         write_to=os.path.join(ROOT, 'proofs', 'presentation-' + name + '.pdf'))
-
         plate, n_gold = plate_871c(v, body, title)
         plate_path = os.path.join(ROOT, 'spot-plates', name + '-871c.svg')
         with open(plate_path, 'w') as fh:
@@ -423,8 +418,7 @@ def main():
 def combine_proofs():
     from pypdf import PdfWriter
     names = ['rpr-drip-front', 'rpr-drip-back', 'rpr-espresso-front', 'rpr-espresso-back']
-    for label, src in (('RPR-labels-proof-4up.pdf', 'pdf/{}.pdf'),
-                       ('RPR-labels-presentation-4up.pdf', 'proofs/presentation-{}.pdf')):
+    for label, src in (('RPR-labels-proof-4up.pdf', 'pdf/{}.pdf'),):
         w = PdfWriter()
         for n in names:
             w.append(os.path.join(ROOT, src.format(n)))

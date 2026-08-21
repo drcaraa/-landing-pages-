@@ -12,8 +12,7 @@ no traced bitmaps, no embedded raster images, no font dependencies.
 | `pdf/rpr-*.pdf` | Identical artwork as plain PDF, for printers who ask for PDF. |
 | `svg/rpr-*.svg` | Same artwork as SVG, for web/preview or non-Adobe editors (Affinity, Inkscape, Figma). |
 | `png/rpr-*.png` | 300 ppi flattened proofs — for review only, not for print. |
-| `proofs/RPR-labels-proof-4up.pdf` | All four labels in one 4-page PDF for sign-off — flat spot colours, matches what prints. |
-| `proofs/RPR-labels-presentation-4up.pdf`, `proofs/presentation-*.png` | **Screen only.** Same artwork with a simulated metallic sheen on the 871 C elements, so you can see the intent. Never send these to press. |
+| `proofs/RPR-labels-proof-4up.pdf` | All four labels in one 4-page PDF for sign-off. |
 | `spot-plates/rpr-*-871c.{svg,pdf}` | The PANTONE 871 C plate on its own — only the metallic elements, same artboard and position. |
 | `assets/dr-cara-wordmark.{ai,pdf,svg}` | The DR·CARA wordmark on its own, vectorized from `dr-cara-logo.png`, in PANTONE 871 C. `dr-cara-wordmark-black.svg` is the one-colour black version. |
 
@@ -44,8 +43,13 @@ Two spot inks drive the system:
 | **PANTONE Orange 021 C** (coated, gloss stock) | Drip label field; "Respond." and NET WT. / URL accents on the Espresso label | `#FE5000` |
 | **PANTONE 871 C** (metallic gold) | Every gold element — see the plate list below | `#84754E` |
 
-Both are held **flat**: no gradients, no tints, no shading in either colour, so each
-separates cleanly to its own plate. The PDFs confirm it — zero shading objects.
+Orange 021 C is held **flat** — no gradients or tints — so it separates cleanly.
+
+The 871 C elements are drawn with a **metallic sheen** in the composite files, which is
+how the ink reads on press and what the comps show. It is still one ink: `spot-plates/`
+carries the same elements **flat** at `#84754E`, and that flat plate is what the 871 C
+separation is made from. If your printer would rather receive the composite flat too,
+say so and I will rebuild it that way in a minute.
 
 ### What prints in metallic 871 C
 
@@ -77,10 +81,9 @@ and proof on the actual gloss stock before the run.
 
 ### Two things to decide with the printer
 
-1. **Metallic on screen looks flat.** 871 C renders as a dull olive-gold in any flat
-   proof (`png/`, `pdf/`, `ai/`) — that is the ink's colour without its reflectivity.
-   The sheen only appears on press. Use `proofs/presentation-*` to see the intended
-   effect, and judge the real thing from a drawdown on your stock.
+1. **The sheen is a rendition, not a second ink.** The gradient in the composite files
+   stands in for the reflectivity of 871 C so the artwork reads the way it will on the
+   shelf. The plate is flat; judge the real colour from a drawdown on your gloss stock.
 2. **The Drip ghost R·P·R is darker than the field.** A spot ink can be tinted lighter
    but not darker, so that watermark cannot be produced from Orange 021 C alone. Either
    run it in CMYK alongside the spots, or flip it to a lighter tint of 021 C (say 70 %)
